@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neon-cyan;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply backdrop-blur-xl border border-white/10 shadow-glass;
+    background: rgba(18, 18, 42, 0.7);
+  }
+
+  .dark .glass-card {
+    background: rgba(18, 18, 42, 0.7);
+    @apply border-white/10;
+  }
+
+  .light .glass-card,
+  :not(.dark) .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    @apply border-gray-200;
+  }
+
+  /* Neon text glow */
+  .neon-text-cyan {
+    text-shadow: 0 0 7px #00f0ff, 0 0 10px #00f0ff, 0 0 21px #00f0ff, 0 0 42px rgba(0, 240, 255, 0.5);
+  }
+
+  .neon-text-purple {
+    text-shadow: 0 0 7px #b829dd, 0 0 10px #b829dd, 0 0 21px #b829dd, 0 0 42px rgba(184, 41, 221, 0.5);
+  }
+
+  .neon-text-pink {
+    text-shadow: 0 0 7px #ff2d75, 0 0 10px #ff2d75, 0 0 21px #ff2d75;
+  }
+
+  /* Neon button */
+  .btn-neon {
+    @apply relative px-8 py-3 font-display font-semibold text-sm uppercase tracking-widest rounded-lg transition-all duration-300;
+    @apply border-2 border-neon-cyan text-neon-cyan;
+    @apply hover:bg-neon-cyan hover:text-dark-900 hover:shadow-neon-cyan;
+    @apply active:scale-95;
+  }
+
+  .btn-neon-pink {
+    @apply relative px-8 py-3 font-display font-semibold text-sm uppercase tracking-widest rounded-lg transition-all duration-300;
+    @apply border-2 border-neon-pink text-neon-pink;
+    @apply hover:bg-neon-pink hover:text-white hover:shadow-neon-pink;
+    @apply active:scale-95;
+  }
+
+  .btn-neon-purple {
+    @apply relative px-8 py-3 font-display font-semibold text-sm uppercase tracking-widest rounded-lg transition-all duration-300;
+    @apply border-2 border-neon-purple text-neon-purple;
+    @apply hover:bg-neon-purple hover:text-white hover:shadow-neon-purple;
+    @apply active:scale-95;
+  }
+
+  .btn-solid {
+    @apply px-8 py-3 font-display font-semibold text-sm uppercase tracking-widest rounded-lg transition-all duration-300;
+    @apply bg-neon-cyan text-dark-900;
+    @apply hover:shadow-neon-cyan hover:brightness-110;
+    @apply active:scale-95;
+  }
+
+  /* Neon input */
+  .input-neon {
+    @apply w-full px-4 py-3 rounded-lg font-sans transition-all duration-300 outline-none;
+    @apply bg-dark-700 border border-dark-500 text-white placeholder-gray-500;
+    @apply focus:border-neon-cyan focus:shadow-neon-cyan;
+  }
+
+  /* Grid background pattern */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #00f0ff, #b829dd, #ff2d75);
+  }
+
+  .bg-gradient-neon {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(184, 41, 221, 0.1), rgba(255, 45, 117, 0.1));
+  }
+}
+
+/* Light mode overrides */
+:root {
+  --bg-primary: #050510;
+  --text-primary: #ffffff;
+}
+
+.light {
+  --bg-primary: #f8f9ff;
+  --text-primary: #1a1a2e;
+}
+
+.light .input-neon {
+  @apply bg-white border-gray-300 text-gray-900 placeholder-gray-400;
+}
+
+.light .input-neon:focus {
+  @apply border-neon-purple shadow-neon-purple;
+}
+
+.light .grid-bg {
+  background-image:
+    linear-gradient(rgba(184, 41, 221, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 41, 221, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
