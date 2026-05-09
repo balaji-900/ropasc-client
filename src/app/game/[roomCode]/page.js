@@ -32,6 +32,7 @@ export default function GamePage({ params }) {
   const [matchResult, setMatchResult] = useState(null);
   const [timeLeft, setTimeLeft] = useState(15);
   const timerRef = useRef(null);
+  const autoAdvanceRef = useRef(null);
 
   // Start round timer
   const startTimer = useCallback(() => {
@@ -115,18 +116,23 @@ export default function GamePage({ params }) {
         setPhase('result');
       }, 1000);
 
-      // Auto-advance to next round after delay
-      setTimeout(() => {
-        setRoom((prev) => (prev ? { ...prev, scores: result.scores } : prev));
-        setSelectedMove(null);
-        setOpponentMoved(false);
-        setRoundResult(null);
-        setPhase('countdown');
+      // Auto-advance to next round after delay (only if match hasn't ended)
+      if (autoAdvanceRef.current) clearTimeout(autoAdvanceRef.current);
+      autoAdvanceRef.current = setTimeout(() => {
+        setPhase((currentPhase) => {
+          if (currentPhase === 'matchEnd') return currentPhase; // Don't advance if match ended
+          setRoom((prev) => (prev ? { ...prev, scores: result.scores } : prev));
+          setSelectedMove(null);
+          setOpponentMoved(false);
+          setRoundResult(null);
+          return 'countdown';
+        });
       }, 3000);
     };
 
     const handleMatchEnd = (result) => {
       if (timerRef.current) clearInterval(timerRef.current);
+      if (autoAdvanceRef.current) clearTimeout(autoAdvanceRef.current); // Cancel auto-advance
       setMatchResult(result);
       setPhase('matchEnd');
     };
@@ -175,6 +181,7 @@ export default function GamePage({ params }) {
   useEffect(() => {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
+      if (autoAdvanceRef.current) clearTimeout(autoAdvanceRef.current);
     };
   }, []);
 

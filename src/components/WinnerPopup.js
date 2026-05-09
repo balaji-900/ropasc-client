@@ -157,7 +157,7 @@ export default function WinnerPopup({ winnerName, isWinner, scores, players, onP
               whileTap={{ scale: 0.95 }}
               id="leave-btn"
             >
-              🚪 Leave
+              🏠 Home
             </motion.button>
           </div>
         </motion.div>
