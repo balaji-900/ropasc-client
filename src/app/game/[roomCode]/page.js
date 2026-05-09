@@ -33,6 +33,7 @@ export default function GamePage({ params }) {
   const [timeLeft, setTimeLeft] = useState(15);
   const timerRef = useRef(null);
   const autoAdvanceRef = useRef(null);
+  const revealTimeoutRef = useRef(null);
 
   // Start round timer
   const startTimer = useCallback(() => {
@@ -104,16 +105,21 @@ export default function GamePage({ params }) {
       setRoundResult(result);
       setPhase('revealing');
 
-      // Play sound based on result
-      setTimeout(() => {
-        if (result.result === 'draw') {
-          playRoundDraw();
-        } else if (result.winnerId === socket.id) {
-          playRoundWin();
-        } else {
-          playRoundLose();
-        }
-        setPhase('result');
+      // Play sound based on result (cancel any previous reveal timeout)
+      if (revealTimeoutRef.current) clearTimeout(revealTimeoutRef.current);
+      revealTimeoutRef.current = setTimeout(() => {
+        // Don't overwrite matchEnd phase
+        setPhase((currentPhase) => {
+          if (currentPhase === 'matchEnd') return currentPhase;
+          if (result.result === 'draw') {
+            playRoundDraw();
+          } else if (result.winnerId === socket.id) {
+            playRoundWin();
+          } else {
+            playRoundLose();
+          }
+          return 'result';
+        });
       }, 1000);
 
       // Auto-advance to next round after delay (only if match hasn't ended)
@@ -133,6 +139,7 @@ export default function GamePage({ params }) {
     const handleMatchEnd = (result) => {
       if (timerRef.current) clearInterval(timerRef.current);
       if (autoAdvanceRef.current) clearTimeout(autoAdvanceRef.current); // Cancel auto-advance
+      if (revealTimeoutRef.current) clearTimeout(revealTimeoutRef.current); // Cancel reveal timeout
       setMatchResult(result);
       setPhase('matchEnd');
     };
@@ -182,6 +189,7 @@ export default function GamePage({ params }) {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
       if (autoAdvanceRef.current) clearTimeout(autoAdvanceRef.current);
+      if (revealTimeoutRef.current) clearTimeout(revealTimeoutRef.current);
     };
   }, []);
 
