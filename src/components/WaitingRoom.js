@@ -4,10 +4,12 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 import { playCopySuccess } from '@/lib/sounds';
+import { toast } from '@/components/Toast';
 
 export default function WaitingRoom({ roomCode, winScore, onCancel }) {
   const { theme } = useTheme();
   const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState(false);
 
   const handleCopy = async () => {
     try {
@@ -26,6 +28,36 @@ export default function WaitingRoom({ roomCode, winScore, onCancel }) {
       setCopied(true);
       playCopySuccess();
       setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const handleShareRoom = async () => {
+    const joinUrl = `${window.location.origin}/join-room`;
+    const shareText = `🎮 Join my RoPaSc game!\nRoom Code: ${roomCode}\nFirst to ${winScore} wins!`;
+    const shareData = {
+      title: 'Join my RoPaSc game!',
+      text: shareText,
+      url: joinUrl,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        setShared(true);
+        setTimeout(() => setShared(false), 2000);
+      } else {
+        await navigator.clipboard.writeText(`${shareText}\n${joinUrl}`);
+        setShared(true);
+        toast('Invite link copied!', 'success');
+        setTimeout(() => setShared(false), 2000);
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        await navigator.clipboard.writeText(`${shareText}\n${joinUrl}`);
+        setShared(true);
+        toast('Invite link copied!', 'success');
+        setTimeout(() => setShared(false), 2000);
+      }
     }
   };
 
@@ -87,7 +119,7 @@ export default function WaitingRoom({ roomCode, winScore, onCancel }) {
         {/* Copy button */}
         <motion.button
           onClick={handleCopy}
-          className={`w-full py-3 rounded-lg font-display font-semibold text-sm uppercase tracking-widest transition-all duration-300 mb-4 ${
+          className={`w-full py-3 rounded-lg font-display font-semibold text-sm uppercase tracking-widest transition-all duration-300 mb-3 ${
             copied
               ? 'bg-neon-green/20 text-neon-green border border-neon-green/30'
               : theme === 'dark'
@@ -99,6 +131,32 @@ export default function WaitingRoom({ roomCode, winScore, onCancel }) {
           id="copy-room-code-btn"
         >
           {copied ? '✓ Copied!' : '📋 Copy Room Code'}
+        </motion.button>
+
+        {/* Share button */}
+        <motion.button
+          onClick={handleShareRoom}
+          className={`w-full py-3 rounded-lg font-display font-semibold text-sm uppercase tracking-widest transition-all duration-300 mb-4 flex items-center justify-center gap-2 ${
+            shared
+              ? 'bg-neon-green/20 text-neon-green border border-neon-green/30'
+              : theme === 'dark'
+              ? 'bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/20 hover:bg-neon-cyan/20 hover:border-neon-cyan/40'
+              : 'bg-accent-500 text-white border border-accent-500 hover:bg-accent-600'
+          }`}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          id="share-room-code-btn"
+        >
+          {shared ? (
+            '✓ Shared!'
+          ) : (
+            <>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+              </svg>
+              Share Invite
+            </>
+          )}
         </motion.button>
 
         {/* Win score badge */}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 import { playButtonClick } from '@/lib/sounds';
+import { toast } from '@/components/Toast';
 
 const floatingIcons = [
   { emoji: '🪨', delay: 0, x: -120, y: -80 },
@@ -15,6 +16,29 @@ const floatingIcons = [
 export default function HeroSection() {
   const { theme } = useTheme();
   const [showOnlineMenu, setShowOnlineMenu] = useState(false);
+
+  const handleShareGame = async () => {
+    playButtonClick();
+    const shareData = {
+      title: 'RoPaSc — Rock Paper Scissors',
+      text: '🎮 Challenge me to a Rock Paper Scissors battle on RoPaSc!',
+      url: window.location.origin,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
+        toast('Link copied to clipboard!', 'success');
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
+        toast('Link copied to clipboard!', 'success');
+      }
+    }
+  };
 
   return (
     <section
@@ -176,6 +200,31 @@ export default function HeroSection() {
               🤖 Play with Computer
             </motion.button>
           </Link>
+        </motion.div>
+
+        {/* Share Game Button */}
+        <motion.div
+          className="mt-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.9 }}
+        >
+          <motion.button
+            onClick={handleShareGame}
+            className={`flex items-center gap-2 mx-auto px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
+              theme === 'dark'
+                ? 'text-gray-400 border border-white/10 hover:text-neon-cyan hover:border-neon-cyan/30 hover:bg-neon-cyan/5'
+                : 'text-gray-500 border border-accent-200 hover:text-accent-600 hover:border-accent-400 hover:bg-accent-50'
+            }`}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            id="share-game-btn"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            Share with Friends
+          </motion.button>
         </motion.div>
 
         {/* Close dropdown on outside click */}
