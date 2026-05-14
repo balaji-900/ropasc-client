@@ -72,11 +72,11 @@ export default function WaitingRoom({ roomCode, winScore, onCancel }) {
             className={`font-display text-4xl sm:text-5xl font-black tracking-[0.4em] py-4 px-6 rounded-xl ${
               theme === 'dark'
                 ? 'bg-dark-600 text-neon-cyan border border-neon-cyan/20'
-                : 'bg-light-200 text-neon-purple border border-neon-purple/20'
+                : 'bg-accent-50 text-accent-600 border border-accent-200'
             }`}
             animate={{ boxShadow: theme === 'dark'
               ? ['0 0 0px rgba(0,240,255,0)', '0 0 20px rgba(0,240,255,0.2)', '0 0 0px rgba(0,240,255,0)']
-              : ['0 0 0px rgba(184,41,221,0)', '0 0 20px rgba(184,41,221,0.2)', '0 0 0px rgba(184,41,221,0)']
+              : ['0 0 0px rgba(46,155,255,0)', '0 0 20px rgba(46,155,255,0.15)', '0 0 0px rgba(46,155,255,0)']
             }}
             transition={{ repeat: Infinity, duration: 2 }}
           >
@@ -92,7 +92,7 @@ export default function WaitingRoom({ roomCode, winScore, onCancel }) {
               ? 'bg-neon-green/20 text-neon-green border border-neon-green/30'
               : theme === 'dark'
               ? 'bg-dark-600 text-white border border-white/10 hover:border-neon-cyan/30'
-              : 'bg-gray-100 text-gray-900 border border-gray-200 hover:border-neon-purple/30'
+              : 'bg-accent-50 text-accent-700 border border-accent-200 hover:border-accent-400'
           }`}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
@@ -104,7 +104,7 @@ export default function WaitingRoom({ roomCode, winScore, onCancel }) {
         {/* Win score badge */}
         <div className={`text-sm mb-6 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
           First to{' '}
-          <span className={`font-bold ${theme === 'dark' ? 'text-neon-purple' : 'text-neon-purple'}`}>
+          <span className={`font-bold ${theme === 'dark' ? 'text-neon-purple' : 'text-accent-600'}`}>
             {winScore}
           </span>{' '}
           wins
@@ -116,7 +116,7 @@ export default function WaitingRoom({ roomCode, winScore, onCancel }) {
             <motion.div
               key={i}
               className={`w-2.5 h-2.5 rounded-full ${
-                theme === 'dark' ? 'bg-neon-cyan' : 'bg-neon-purple'
+                theme === 'dark' ? 'bg-neon-cyan' : 'bg-accent-500'
               }`}
               animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
               transition={{ repeat: Infinity, duration: 1.2, delay: i * 0.2 }}

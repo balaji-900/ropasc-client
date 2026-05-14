@@ -62,7 +62,7 @@ function Countdown({ onComplete }) {
             exit={{ scale: 0.5, opacity: 0 }}
             transition={{ duration: 0.3 }}
             className={`font-display text-[120px] sm:text-[180px] font-black ${
-              theme === 'dark' ? 'text-neon-cyan neon-text-cyan' : 'text-neon-purple neon-text-purple'
+              theme === 'dark' ? 'text-neon-cyan neon-text-cyan' : 'text-accent-500 light-text-glow'
             }`}
           >
             {count}
@@ -262,7 +262,7 @@ export default function PlayComputerPage() {
                 <span className="text-5xl mb-3 block">🤖</span>
                 <h1 className={`font-display text-3xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
                   Play vs{' '}
-                  <span className={theme === 'dark' ? 'text-neon-purple' : 'text-neon-purple'}>Computer</span>
+                  <span className={theme === 'dark' ? 'text-neon-purple' : 'text-accent-600'}>Computer</span>
                 </h1>
               </div>
 
@@ -294,10 +294,10 @@ export default function PlayComputerPage() {
                         winScore === score
                           ? theme === 'dark'
                             ? 'bg-neon-purple text-white shadow-neon-purple'
-                            : 'bg-neon-purple text-white shadow-neon-purple'
+                            : 'bg-accent-500 text-white shadow-accent-glow'
                           : theme === 'dark'
                           ? 'bg-dark-600 text-gray-400 hover:text-white border border-transparent'
-                          : 'bg-gray-100 text-gray-600 border border-transparent hover:border-neon-purple/30'
+                          : 'bg-accent-50 text-gray-600 border border-transparent hover:border-accent-300'
                       }`}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
@@ -323,7 +323,7 @@ export default function PlayComputerPage() {
 
               <button
                 onClick={() => router.push('/')}
-                className={`w-full mt-4 text-sm text-center transition-colors ${theme === 'dark' ? 'text-gray-500 hover:text-gray-300' : 'text-gray-400 hover:text-gray-600'}`}
+                className={`w-full mt-4 text-sm text-center transition-colors ${theme === 'dark' ? 'text-gray-500 hover:text-gray-300' : 'text-gray-400 hover:text-accent-600'}`}
               >
                 ← Back to Home
               </button>
@@ -346,7 +346,7 @@ export default function PlayComputerPage() {
               <div className="flex items-center justify-between gap-4">
                 {/* Player */}
                 <div className="flex-1 text-center">
-                  <p className={`text-sm font-semibold mb-1 ${theme === 'dark' ? 'text-neon-cyan' : 'text-neon-purple'}`}>
+                  <p className={`text-sm font-semibold mb-1 ${theme === 'dark' ? 'text-neon-cyan' : 'text-accent-600'}`}>
                     {username || 'You'}
                   </p>
                   <motion.p
@@ -357,9 +357,9 @@ export default function PlayComputerPage() {
                   >
                     {playerScore}
                   </motion.p>
-                  <div className={`mt-2 h-1.5 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-dark-600' : 'bg-gray-200'}`}>
+                  <div className={`mt-2 h-1.5 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-dark-600' : 'bg-accent-100'}`}>
                     <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-purple"
+                      className={`h-full rounded-full ${theme === 'dark' ? 'bg-gradient-to-r from-neon-cyan to-neon-purple' : 'bg-gradient-to-r from-accent-400 to-accent-600'}`}
                       animate={{ width: `${(playerScore / winScore) * 100}%` }}
                       transition={{ duration: 0.5 }}
                     />
@@ -384,7 +384,7 @@ export default function PlayComputerPage() {
                   >
                     {computerScore}
                   </motion.p>
-                  <div className={`mt-2 h-1.5 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-dark-600' : 'bg-gray-200'}`}>
+                  <div className={`mt-2 h-1.5 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-dark-600' : 'bg-pink-100'}`}>
                     <motion.div
                       className="h-full rounded-full bg-gradient-to-r from-neon-pink to-neon-purple"
                       animate={{ width: `${(computerScore / winScore) * 100}%` }}
@@ -401,7 +401,7 @@ export default function PlayComputerPage() {
             {/* Timer bar */}
             {phase === 'choosing' && (
               <div className="max-w-lg mx-auto">
-                <div className={`h-2 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-dark-600' : 'bg-gray-200'}`}>
+                <div className={`h-2 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-dark-600' : 'bg-accent-100'}`}>
                   <motion.div
                     className={`h-full rounded-full ${timeLeft > 5 ? 'bg-gradient-to-r from-neon-cyan to-neon-green' : 'bg-gradient-to-r from-neon-pink to-red-500'}`}
                     animate={{ width: `${(timeLeft / 15) * 100}%` }}
@@ -418,12 +418,12 @@ export default function PlayComputerPage() {
             <div className="flex items-center justify-between gap-4 max-w-lg mx-auto">
               {/* Player move */}
               <div className="flex-1 text-center">
-                <p className={`text-sm font-semibold mb-3 ${theme === 'dark' ? 'text-neon-cyan' : 'text-neon-purple'}`}>
+                <p className={`text-sm font-semibold mb-3 ${theme === 'dark' ? 'text-neon-cyan' : 'text-accent-600'}`}>
                   {username || 'You'}
                 </p>
                 <motion.div
                   className={`w-24 h-24 sm:w-32 sm:h-32 mx-auto rounded-2xl flex items-center justify-center text-5xl sm:text-6xl ${
-                    theme === 'dark' ? 'bg-dark-600 border border-neon-cyan/20' : 'bg-light-200 border border-neon-purple/20'
+                    theme === 'dark' ? 'bg-dark-600 border border-neon-cyan/20' : 'bg-accent-50 border border-accent-200'
                   }`}
                 >
                   <AnimatePresence mode="wait">
@@ -469,7 +469,7 @@ export default function PlayComputerPage() {
                 <p className={`text-sm font-semibold mb-3 text-neon-pink`}>🤖 Computer</p>
                 <motion.div
                   className={`w-24 h-24 sm:w-32 sm:h-32 mx-auto rounded-2xl flex items-center justify-center text-5xl sm:text-6xl ${
-                    theme === 'dark' ? 'bg-dark-600 border border-neon-pink/20' : 'bg-light-200 border border-neon-pink/20'
+                    theme === 'dark' ? 'bg-dark-600 border border-neon-pink/20' : 'bg-pink-50 border border-pink-200'
                   }`}
                 >
                   <AnimatePresence mode="wait">
@@ -541,7 +541,7 @@ export default function PlayComputerPage() {
                 {matchWinner === 'player' ? 'You defeated the computer!' : 'The computer wins this time.'}
               </p>
 
-              <div className={`flex items-center justify-center gap-8 mb-8 py-4 px-6 rounded-xl ${theme === 'dark' ? 'bg-dark-600' : 'bg-gray-100'}`}>
+              <div className={`flex items-center justify-center gap-8 mb-8 py-4 px-6 rounded-xl ${theme === 'dark' ? 'bg-dark-600' : 'bg-accent-50'}`}>
                 <div className="text-center">
                   <p className={`text-xs font-semibold mb-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{username}</p>
                   <p className={`font-display text-3xl font-black ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>{playerScore}</p>

@@ -26,7 +26,7 @@ export default function DeveloperCard() {
             }`}
           >
             Meet the{' '}
-            <span className={theme === 'dark' ? 'text-neon-pink' : 'text-neon-purple'}>
+            <span className={theme === 'dark' ? 'text-neon-pink' : 'text-accent-600'}>
               Developer
             </span>
           </h2>
@@ -42,21 +42,25 @@ export default function DeveloperCard() {
         >
           <motion.div
             className={`glass-card rounded-2xl p-8 text-center relative overflow-hidden ${
-              theme === 'dark' ? 'hover:border-neon-pink/30' : 'hover:border-neon-purple/30'
+              theme === 'dark' ? 'hover:border-neon-pink/30' : 'hover:border-accent-300'
             }`}
             whileHover={{ scale: 1.02, rotateY: 2, rotateX: -2 }}
             transition={{ type: 'spring', stiffness: 300 }}
             style={{ perspective: '1000px' }}
           >
             {/* Decorative gradient */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink" />
+            <div className={`absolute top-0 left-0 right-0 h-1 ${
+              theme === 'dark'
+                ? 'bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink'
+                : 'bg-gradient-to-r from-accent-300 via-accent-500 to-accent-700'
+            }`} />
 
             {/* Avatar */}
             <motion.div
               className={`w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center text-4xl font-display font-bold ${
                 theme === 'dark'
                   ? 'bg-dark-600 border-2 border-neon-cyan/30 text-neon-cyan'
-                  : 'bg-light-200 border-2 border-neon-purple/30 text-neon-purple'
+                  : 'bg-accent-100 border-2 border-accent-300 text-accent-600'
               }`}
               whileHover={{ scale: 1.1, rotate: 5 }}
             >

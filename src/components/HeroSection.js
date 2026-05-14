@@ -25,9 +25,15 @@ export default function HeroSection() {
     >
       {/* Gradient orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-cyan/10 rounded-full blur-[100px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-purple/10 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-neon-pink/5 rounded-full blur-[80px] animate-pulse" style={{ animationDelay: '2s' }} />
+        <div className={`absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[100px] animate-pulse ${
+          theme === 'dark' ? 'bg-neon-cyan/10' : 'bg-accent-400/10'
+        }`} />
+        <div className={`absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full blur-[100px] animate-pulse ${
+          theme === 'dark' ? 'bg-neon-purple/10' : 'bg-accent-300/15'
+        }`} style={{ animationDelay: '1s' }} />
+        <div className={`absolute top-1/2 left-1/2 w-64 h-64 rounded-full blur-[80px] animate-pulse ${
+          theme === 'dark' ? 'bg-neon-pink/5' : 'bg-accent-200/20'
+        }`} style={{ animationDelay: '2s' }} />
       </div>
 
       {/* Floating RPS icons */}
@@ -71,7 +77,7 @@ export default function HeroSection() {
         {/* Subtitle */}
         <motion.p
           className={`text-lg sm:text-xl font-light tracking-[0.3em] uppercase mb-2 ${
-            theme === 'dark' ? 'text-gray-400' : 'text-gray-500'
+            theme === 'dark' ? 'text-gray-400' : 'text-accent-700/60'
           }`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -103,7 +109,7 @@ export default function HeroSection() {
           <div className="relative">
             <motion.button
               className="btn-solid min-w-[220px]"
-              whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(0,240,255,0.4)' }}
+              whileHover={{ scale: 1.05, boxShadow: theme === 'dark' ? '0 0 30px rgba(0,240,255,0.4)' : '0 8px 30px rgba(46,155,255,0.35)' }}
               whileTap={{ scale: 0.95 }}
               onClick={() => {
                 playButtonClick();
@@ -121,7 +127,7 @@ export default function HeroSection() {
                   className={`absolute left-1/2 -translate-x-1/2 mt-3 w-56 rounded-xl border overflow-hidden shadow-xl z-20 ${
                     theme === 'dark'
                       ? 'bg-dark-700/95 border-white/10 backdrop-blur-xl'
-                      : 'bg-white/95 border-gray-200 backdrop-blur-xl'
+                      : 'bg-white/95 border-accent-200 backdrop-blur-xl shadow-accent-soft'
                   }`}
                   initial={{ opacity: 0, y: -10, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -133,20 +139,20 @@ export default function HeroSection() {
                     className={`flex items-center gap-3 px-4 py-3.5 text-sm font-semibold transition-colors ${
                       theme === 'dark'
                         ? 'text-white hover:bg-neon-cyan/10 hover:text-neon-cyan'
-                        : 'text-gray-900 hover:bg-neon-purple/10 hover:text-neon-purple'
+                        : 'text-gray-900 hover:bg-accent-50 hover:text-accent-600'
                     }`}
                     id="dropdown-create-room"
                   >
                     <span className="text-lg">⚔️</span>
                     Create Room
                   </Link>
-                  <div className={`mx-3 border-t ${theme === 'dark' ? 'border-white/5' : 'border-gray-100'}`} />
+                  <div className={`mx-3 border-t ${theme === 'dark' ? 'border-white/5' : 'border-accent-100'}`} />
                   <Link
                     href="/join-room"
                     className={`flex items-center gap-3 px-4 py-3.5 text-sm font-semibold transition-colors ${
                       theme === 'dark'
                         ? 'text-white hover:bg-neon-cyan/10 hover:text-neon-cyan'
-                        : 'text-gray-900 hover:bg-neon-purple/10 hover:text-neon-purple'
+                        : 'text-gray-900 hover:bg-accent-50 hover:text-accent-600'
                     }`}
                     id="dropdown-join-room"
                   >
@@ -180,23 +186,7 @@ export default function HeroSection() {
           />
         )}
 
-        {/* Version badge */}
-        <motion.div
-          className="mt-12"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-        >
-          <span
-            className={`inline-block px-3 py-1 rounded-full text-xs font-mono ${
-              theme === 'dark'
-                ? 'bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/20'
-                : 'bg-neon-purple/10 text-neon-purple border border-neon-purple/20'
-            }`}
-          >
-            v0.1 — Beta
-          </span>
-        </motion.div>
+
       </div>
     </section>
   );

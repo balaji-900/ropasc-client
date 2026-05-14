@@ -32,11 +32,15 @@ export default function DeveloperPopup({ isOpen, onClose }) {
               className={`rounded-2xl border shadow-2xl overflow-hidden ${
                 theme === 'dark'
                   ? 'bg-dark-800/95 border-white/10 backdrop-blur-xl'
-                  : 'bg-white/95 border-gray-200 backdrop-blur-xl'
+                  : 'bg-white/95 border-accent-200 backdrop-blur-xl'
               }`}
             >
               {/* Top gradient bar */}
-              <div className="h-1 bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan" />
+              <div className={`h-1 ${
+                theme === 'dark'
+                  ? 'bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan'
+                  : 'bg-gradient-to-r from-accent-300 via-accent-500 to-accent-700'
+              }`} />
 
               <div className="p-6">
                 {/* Header */}
@@ -46,7 +50,7 @@ export default function DeveloperPopup({ isOpen, onClose }) {
                       theme === 'dark' ? 'text-white' : 'text-gray-900'
                     }`}
                   >
-                    <span className={theme === 'dark' ? 'text-neon-pink' : 'text-neon-purple'}>
+                    <span className={theme === 'dark' ? 'text-neon-pink' : 'text-accent-600'}>
                       Developer
                     </span>
                   </h3>
@@ -55,7 +59,7 @@ export default function DeveloperPopup({ isOpen, onClose }) {
                     className={`w-7 h-7 rounded-full flex items-center justify-center text-sm transition-colors ${
                       theme === 'dark'
                         ? 'text-gray-500 hover:text-white hover:bg-white/10'
-                        : 'text-gray-400 hover:text-gray-900 hover:bg-gray-100'
+                        : 'text-gray-400 hover:text-gray-900 hover:bg-accent-50'
                     }`}
                     id="close-developer-popup"
                   >
@@ -70,7 +74,7 @@ export default function DeveloperPopup({ isOpen, onClose }) {
                     className={`w-16 h-16 rounded-full flex items-center justify-center text-xl font-display font-bold shrink-0 ${
                       theme === 'dark'
                         ? 'bg-dark-600 border-2 border-neon-cyan/30 text-neon-cyan'
-                        : 'bg-light-200 border-2 border-neon-purple/30 text-neon-purple'
+                        : 'bg-accent-100 border-2 border-accent-300 text-accent-600'
                     }`}
                   >
                     BS

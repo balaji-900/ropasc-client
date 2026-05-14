@@ -45,8 +45,9 @@
 
   .light .glass-card,
   :not(.dark) .glass-card {
-    background: rgba(255, 255, 255, 0.7);
-    @apply border-gray-200;
+    background: rgba(255, 255, 255, 0.8);
+    @apply border-accent-200/60;
+    box-shadow: 0 8px 32px rgba(46, 155, 255, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
   }
 
   /* Neon text glow */
@@ -60,6 +61,11 @@
 
   .neon-text-pink {
     text-shadow: 0 0 7px #ff2d75, 0 0 10px #ff2d75, 0 0 21px #ff2d75;
+  }
+
+  /* Light mode accent text glow (subtle) */
+  .light-text-glow {
+    text-shadow: 0 0 20px rgba(46, 155, 255, 0.3), 0 0 40px rgba(46, 155, 255, 0.15);
   }
 
   /* Neon button */
@@ -91,6 +97,26 @@
     @apply active:scale-95;
   }
 
+  /* Light mode button overrides */
+  .light .btn-solid {
+    @apply bg-accent-500 text-white;
+    box-shadow: 0 4px 15px rgba(46, 155, 255, 0.3);
+  }
+
+  .light .btn-solid:hover {
+    @apply bg-accent-600;
+    box-shadow: 0 6px 25px rgba(46, 155, 255, 0.4);
+  }
+
+  .light .btn-neon-purple {
+    @apply border-2 border-accent-500 text-accent-600;
+  }
+
+  .light .btn-neon-purple:hover {
+    @apply bg-accent-500 text-white;
+    box-shadow: 0 4px 20px rgba(46, 155, 255, 0.3);
+  }
+
   /* Neon input */
   .input-neon {
     @apply w-full px-4 py-3 rounded-lg font-sans transition-all duration-300 outline-none;
@@ -110,11 +136,15 @@
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #00f0ff, #b829dd, #ff2d75);
+    background-image: linear-gradient(135deg, #1a7ff5, #2e9bff, #56b8ff);
   }
 
   .bg-gradient-neon {
     background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(184, 41, 221, 0.1), rgba(255, 45, 117, 0.1));
+  }
+
+  .bg-gradient-accent {
+    background: linear-gradient(135deg, rgba(46, 155, 255, 0.08), rgba(86, 184, 255, 0.08), rgba(140, 209, 255, 0.08));
   }
 }
 
@@ -125,21 +155,35 @@
 }
 
 .light {
-  --bg-primary: #f8f9ff;
+  --bg-primary: #f0f7ff;
   --text-primary: #1a1a2e;
 }
 
+.light ::-webkit-scrollbar-track {
+  background: #f0f7ff;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #baddff;
+  border-radius: 9999px;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #2e9bff;
+}
+
 .light .input-neon {
-  @apply bg-white border-gray-300 text-gray-900 placeholder-gray-400;
+  @apply bg-white border-accent-200 text-gray-900 placeholder-gray-400;
 }
 
 .light .input-neon:focus {
-  @apply border-neon-purple shadow-neon-purple;
+  @apply border-accent-500;
+  box-shadow: 0 0 0 3px rgba(46, 155, 255, 0.15);
 }
 
 .light .grid-bg {
   background-image:
-    linear-gradient(rgba(184, 41, 221, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(184, 41, 221, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(46, 155, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 155, 255, 0.04) 1px, transparent 1px);
   background-size: 50px 50px;
 }

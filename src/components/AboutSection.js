@@ -15,7 +15,7 @@ export default function AboutSection() {
 
   return (
     <section
-      className={`py-24 px-4 ${theme === 'dark' ? 'bg-dark-800' : 'bg-light-100'}`}
+      className={`py-24 px-4 ${theme === 'dark' ? 'bg-dark-800' : 'bg-accent-50/50'}`}
       id="about"
     >
       <div className="max-w-6xl mx-auto">
@@ -33,7 +33,7 @@ export default function AboutSection() {
             }`}
           >
             About{' '}
-            <span className={theme === 'dark' ? 'text-neon-cyan' : 'text-neon-purple'}>
+            <span className={theme === 'dark' ? 'text-neon-cyan' : 'text-accent-600'}>
               RoPaSc
             </span>
           </h2>
@@ -45,17 +45,7 @@ export default function AboutSection() {
             A realtime multiplayer Rock Paper Scissors game designed for fast online gameplay
             with customizable winning score settings.
           </p>
-          <div className="mt-4">
-            <span
-              className={`inline-block px-3 py-1 rounded-full text-xs font-mono ${
-                theme === 'dark'
-                  ? 'bg-neon-purple/10 text-neon-purple border border-neon-purple/20'
-                  : 'bg-neon-purple/10 text-neon-purple border border-neon-purple/20'
-              }`}
-            >
-              Version 0.1
-            </span>
-          </div>
+
         </motion.div>
 
         {/* Feature grid */}
@@ -64,7 +54,7 @@ export default function AboutSection() {
             <motion.div
               key={feature.title}
               className={`glass-card rounded-xl p-6 text-center group hover:scale-105 transition-transform duration-300 ${
-                theme === 'dark' ? 'hover:border-neon-cyan/30' : 'hover:border-neon-purple/30'
+                theme === 'dark' ? 'hover:border-neon-cyan/30' : 'hover:border-accent-300'
               }`}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}

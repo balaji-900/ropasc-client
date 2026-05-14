@@ -41,11 +41,15 @@ export default function AboutPopup({ isOpen, onClose }) {
               className={`rounded-2xl border shadow-2xl overflow-hidden ${
                 theme === 'dark'
                   ? 'bg-dark-800/95 border-white/10 backdrop-blur-xl'
-                  : 'bg-white/95 border-gray-200 backdrop-blur-xl'
+                  : 'bg-white/95 border-accent-200 backdrop-blur-xl'
               }`}
             >
               {/* Top gradient bar */}
-              <div className="h-1 bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink" />
+              <div className={`h-1 ${
+                theme === 'dark'
+                  ? 'bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink'
+                  : 'bg-gradient-to-r from-accent-400 via-accent-500 to-accent-600'
+              }`} />
 
               <div className="p-6">
                 {/* Header */}
@@ -57,26 +61,17 @@ export default function AboutPopup({ isOpen, onClose }) {
                       }`}
                     >
                       About{' '}
-                      <span className={theme === 'dark' ? 'text-neon-cyan' : 'text-neon-purple'}>
+                      <span className={theme === 'dark' ? 'text-neon-cyan' : 'text-accent-600'}>
                         RoPaSc
                       </span>
                     </h3>
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${
-                        theme === 'dark'
-                          ? 'bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/20'
-                          : 'bg-neon-purple/10 text-neon-purple border border-neon-purple/20'
-                      }`}
-                    >
-                      v0.1
-                    </span>
                   </div>
                   <button
                     onClick={onClose}
                     className={`w-7 h-7 rounded-full flex items-center justify-center text-sm transition-colors ${
                       theme === 'dark'
                         ? 'text-gray-500 hover:text-white hover:bg-white/10'
-                        : 'text-gray-400 hover:text-gray-900 hover:bg-gray-100'
+                        : 'text-gray-400 hover:text-gray-900 hover:bg-accent-50'
                     }`}
                     id="close-about-popup"
                   >
@@ -102,7 +97,7 @@ export default function AboutPopup({ isOpen, onClose }) {
                       className={`flex items-center gap-2.5 p-2.5 rounded-lg transition-colors ${
                         theme === 'dark'
                           ? 'bg-dark-700/50 hover:bg-dark-600/50'
-                          : 'bg-gray-50 hover:bg-gray-100'
+                          : 'bg-accent-50/60 hover:bg-accent-100/60'
                       }`}
                     >
                       <span className="text-lg shrink-0">{f.icon}</span>

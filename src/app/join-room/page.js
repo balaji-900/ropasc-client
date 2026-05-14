@@ -77,7 +77,7 @@ export default function JoinRoomPage() {
               }`}
             >
               Join{' '}
-              <span className={theme === 'dark' ? 'text-neon-cyan' : 'text-neon-purple'}>
+              <span className={theme === 'dark' ? 'text-neon-cyan' : 'text-accent-600'}>
                 Room
               </span>
             </h1>
@@ -154,7 +154,7 @@ export default function JoinRoomPage() {
               className={`w-full mt-4 text-sm text-center transition-colors ${
                 theme === 'dark'
                   ? 'text-gray-500 hover:text-gray-300'
-                  : 'text-gray-400 hover:text-gray-600'
+                  : 'text-gray-400 hover:text-accent-600'
               }`}
             >
               ← Back to Home

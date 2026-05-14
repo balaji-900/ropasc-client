@@ -27,7 +27,7 @@ export default function Scoreboard({ players, scores, winScore, currentPlayerId 
                   isYou
                     ? theme === 'dark'
                       ? 'text-neon-cyan'
-                      : 'text-neon-purple'
+                      : 'text-accent-600'
                     : theme === 'dark'
                     ? 'text-gray-300'
                     : 'text-gray-700'
@@ -54,12 +54,14 @@ export default function Scoreboard({ players, scores, winScore, currentPlayerId 
 
               {/* Progress bar */}
               <div className={`mt-2 h-1.5 rounded-full overflow-hidden ${
-                theme === 'dark' ? 'bg-dark-600' : 'bg-gray-200'
+                theme === 'dark' ? 'bg-dark-600' : 'bg-accent-100'
               }`}>
                 <motion.div
                   className={`h-full rounded-full ${
                     idx === 0
-                      ? 'bg-gradient-to-r from-neon-cyan to-neon-purple'
+                      ? theme === 'dark'
+                        ? 'bg-gradient-to-r from-neon-cyan to-neon-purple'
+                        : 'bg-gradient-to-r from-accent-400 to-accent-600'
                       : 'bg-gradient-to-r from-neon-pink to-neon-purple'
                   }`}
                   initial={{ width: 0 }}

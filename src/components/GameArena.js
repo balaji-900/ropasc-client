@@ -36,7 +36,7 @@ export default function GameArena({
       {phase === 'choosing' && (
         <div className="mb-6">
           <div className={`h-2 rounded-full overflow-hidden ${
-            theme === 'dark' ? 'bg-dark-600' : 'bg-gray-200'
+            theme === 'dark' ? 'bg-dark-600' : 'bg-accent-100'
           }`}>
             <motion.div
               className={`h-full rounded-full ${
@@ -64,7 +64,7 @@ export default function GameArena({
         {/* Your side */}
         <div className="flex-1 text-center">
           <p className={`text-sm font-semibold mb-3 ${
-            theme === 'dark' ? 'text-neon-cyan' : 'text-neon-purple'
+            theme === 'dark' ? 'text-neon-cyan' : 'text-accent-600'
           }`}>
             {you?.username || 'You'}
           </p>
@@ -72,7 +72,7 @@ export default function GameArena({
             className={`w-24 h-24 sm:w-32 sm:h-32 mx-auto rounded-2xl flex items-center justify-center text-5xl sm:text-6xl ${
               theme === 'dark'
                 ? 'bg-dark-600 border border-neon-cyan/20'
-                : 'bg-light-200 border border-neon-purple/20'
+                : 'bg-accent-50 border border-accent-200'
             }`}
             animate={isRevealPhase ? { scale: [1, 1.1, 1] } : {}}
             transition={{ duration: 0.3 }}
@@ -152,7 +152,7 @@ export default function GameArena({
             className={`w-24 h-24 sm:w-32 sm:h-32 mx-auto rounded-2xl flex items-center justify-center text-5xl sm:text-6xl ${
               theme === 'dark'
                 ? 'bg-dark-600 border border-neon-pink/20'
-                : 'bg-light-200 border border-neon-pink/20'
+                : 'bg-pink-50 border border-pink-200'
             }`}
             animate={isRevealPhase ? { scale: [1, 1.1, 1] } : {}}
             transition={{ duration: 0.3 }}

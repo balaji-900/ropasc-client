@@ -45,7 +45,7 @@ export default function CountdownTimer({ onComplete, isActive }) {
             exit={{ scale: 0.5, opacity: 0 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
             className={`font-display text-[120px] sm:text-[180px] font-black ${
-              theme === 'dark' ? 'text-neon-cyan neon-text-cyan' : 'text-neon-purple neon-text-purple'
+              theme === 'dark' ? 'text-neon-cyan neon-text-cyan' : 'text-accent-500 light-text-glow'
             }`}
           >
             {count}

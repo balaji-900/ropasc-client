@@ -20,6 +20,19 @@ module.exports = {
           green: '#39ff14',
           yellow: '#f5f534',
         },
+        // Light mode primary accent — beautiful sky blue palette
+        accent: {
+          50: '#eef8ff',
+          100: '#d9eeff',
+          200: '#bbe2ff',
+          300: '#8cd1ff',
+          400: '#56b8ff',
+          500: '#2e9bff',
+          600: '#1a7ff5',
+          700: '#1366e1',
+          800: '#1652b6',
+          900: '#18468f',
+        },
         dark: {
           900: '#050510',
           800: '#0a0a1a',
@@ -28,10 +41,10 @@ module.exports = {
           500: '#252550',
         },
         light: {
-          50: '#f8f9ff',
-          100: '#eef0ff',
-          200: '#dde2ff',
-          300: '#c4caff',
+          50: '#f0f7ff',
+          100: '#e0effe',
+          200: '#baddff',
+          300: '#8cc7ff',
         },
       },
       boxShadow: {
@@ -39,6 +52,8 @@ module.exports = {
         'neon-purple': '0 0 5px #b829dd, 0 0 20px rgba(184,41,221,0.3), 0 0 40px rgba(184,41,221,0.1)',
         'neon-pink': '0 0 5px #ff2d75, 0 0 20px rgba(255,45,117,0.3), 0 0 40px rgba(255,45,117,0.1)',
         'neon-green': '0 0 5px #39ff14, 0 0 20px rgba(57,255,20,0.3), 0 0 40px rgba(57,255,20,0.1)',
+        'accent-glow': '0 0 5px #2e9bff, 0 0 20px rgba(46,155,255,0.3), 0 0 40px rgba(46,155,255,0.1)',
+        'accent-soft': '0 4px 20px rgba(46,155,255,0.15), 0 0 40px rgba(46,155,255,0.05)',
         'glass': '0 8px 32px rgba(0,0,0,0.3)',
       },
       keyframes: {

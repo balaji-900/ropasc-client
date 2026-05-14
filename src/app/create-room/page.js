@@ -97,7 +97,7 @@ export default function CreateRoomPage() {
                 }`}
               >
                 Create{' '}
-                <span className={theme === 'dark' ? 'text-neon-cyan' : 'text-neon-purple'}>
+                <span className={theme === 'dark' ? 'text-neon-cyan' : 'text-accent-600'}>
                   Room
                 </span>
               </h1>
@@ -143,10 +143,10 @@ export default function CreateRoomPage() {
                         winScore === score
                           ? theme === 'dark'
                             ? 'bg-neon-cyan text-dark-900 shadow-neon-cyan'
-                            : 'bg-neon-purple text-white shadow-neon-purple'
+                            : 'bg-accent-500 text-white shadow-accent-glow'
                           : theme === 'dark'
                           ? 'bg-dark-600 text-gray-400 hover:text-white hover:border-neon-cyan/30 border border-transparent'
-                          : 'bg-gray-100 text-gray-600 hover:text-gray-900 border border-transparent hover:border-neon-purple/30'
+                          : 'bg-accent-50 text-gray-600 hover:text-accent-700 border border-transparent hover:border-accent-300'
                       }`}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
@@ -195,7 +195,7 @@ export default function CreateRoomPage() {
               <button
                 onClick={() => router.push('/')}
                 className={`w-full mt-4 text-sm text-center transition-colors ${
-                  theme === 'dark' ? 'text-gray-500 hover:text-gray-300' : 'text-gray-400 hover:text-gray-600'
+                  theme === 'dark' ? 'text-gray-500 hover:text-gray-300' : 'text-gray-400 hover:text-accent-600'
                 }`}
               >
                 ← Back to Home

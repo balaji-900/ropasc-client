@@ -34,10 +34,10 @@ export default function MoveSelector({ onSelect, disabled, selectedMove }) {
                 : isSelected
                 ? theme === 'dark'
                   ? 'bg-neon-cyan/20 border-2 border-neon-cyan shadow-neon-cyan'
-                  : 'bg-neon-purple/20 border-2 border-neon-purple shadow-neon-purple'
+                  : 'bg-accent-100 border-2 border-accent-500 shadow-accent-glow'
                 : theme === 'dark'
                 ? 'glass-card border border-white/10 hover:border-neon-cyan/50 cursor-pointer'
-                : 'glass-card border border-gray-200 hover:border-neon-purple/50 cursor-pointer'
+                : 'glass-card border border-accent-100 hover:border-accent-400 cursor-pointer'
             }`}
             whileHover={!disabled ? { scale: 1.1, y: -5 } : {}}
             whileTap={!disabled ? { scale: 0.95 } : {}}
@@ -51,7 +51,7 @@ export default function MoveSelector({ onSelect, disabled, selectedMove }) {
                 isSelected
                   ? theme === 'dark'
                     ? 'text-neon-cyan'
-                    : 'text-neon-purple'
+                    : 'text-accent-600'
                   : theme === 'dark'
                   ? 'text-gray-400'
                   : 'text-gray-500'
@@ -62,7 +62,7 @@ export default function MoveSelector({ onSelect, disabled, selectedMove }) {
             {isSelected && (
               <motion.div
                 className={`absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                  theme === 'dark' ? 'bg-neon-cyan text-dark-900' : 'bg-neon-purple text-white'
+                  theme === 'dark' ? 'bg-neon-cyan text-dark-900' : 'bg-accent-500 text-white'
                 }`}
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
